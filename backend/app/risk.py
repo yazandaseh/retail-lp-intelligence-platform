@@ -16,9 +16,9 @@ def calculate_risk_score(estimated_loss, incident_type, repeat_offender):
     ]
 
     if incident_type in high_risk_incidents:
-        score =+ 35
+        score += 35
     else:
-        score =+ 15
+        score += 15
 
     if repeat_offender.lower() == "yes":
         score += 25
