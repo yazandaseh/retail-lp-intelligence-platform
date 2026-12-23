@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timedelta
 from jose import jwt 
 from passlib.context import CryptContext
@@ -5,7 +6,9 @@ from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError
 
-SECRET_KEY = "supersecretkey"
+# The JWT signing secret is read from the environment. The fallback value is
+# a development-only placeholder — always set JWT_SECRET_KEY in production.
+SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "dev-only-insecure-placeholder-change-me")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
